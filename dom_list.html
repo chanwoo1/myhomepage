@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>실습 2: 댓글 추가/삭제</title>
+    <title>실습 4: 댓글 추가/삭제</title>
     <style>
         body {
             font-family: 'Noto Sans KR', sans-serif;
@@ -56,7 +56,7 @@
 
             // 3. 새로운 요소(li) 생성 및 내용 채우기
             var newLi = document.createElement("li");
-            newLi.innerHTML = inputStr;
+            newLi.textContent = inputStr.trim();
 
             // 4. 클릭 시 삭제되는 이벤트 리스너 등록 (핵심!)
             newLi.onclick = function() {
@@ -73,7 +73,7 @@
 <body onload="addComment()"> 
     <!-- 페이지 로드 시 자동으로 한 번 실행되게 하여 가이드라인 충족 -->
 
-    <h3>실습 2: 댓글 추가/삭제 프로그램</h3>
+    <h3>실습 4: 댓글 추가/삭제 프로그램</h3>
     <p>아래 목록을 클릭하면 해당 항목이 삭제됩니다.</p>
     <hr>
 
