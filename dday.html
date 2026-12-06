@@ -31,8 +31,8 @@
 
     // 2. prompt()로 사용자에게 연, 월, 일 입력받기
     let year = prompt("목표 연도를 입력하세요 (예: 2025)", "2025");
-    let month = prompt("목표 월을 입력하세요 (1~12)", "12");
-    let day = prompt("목표 일을 입력하세요 (1~31)", "25");
+    let month = year && prompt("목표 월을 입력하세요 (1~12)", "12");
+    let day = month && prompt("목표 일을 입력하세요 (1~31)", "25");
 
     // 사용자가 '취소'를 누르거나 값을 입력하지 않은 경우
     if (!year || !month || !day) {

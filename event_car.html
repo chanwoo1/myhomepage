@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>실습 2: 키보드 자동차</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 6: 키보드 자동차</title>
     <style>
         body {
             height: 100vh;
@@ -15,6 +16,7 @@
             left: 100px;        /* 초기 x좌표 */
             top: 100px;         /* 초기 y좌표 */
             width: 80px; height: 40px;
+            box-sizing: border-box; max-width: 100vw; max-height: 100vh; overflow: hidden;
             background-color: violet;
             border: 2px solid black;
             color: white; font-weight: bold; text-align: center; line-height: 40px;
@@ -35,35 +37,45 @@
             var car = document.getElementById("car");
             var info = document.getElementById("info");
 
-            document.onkeydown = function(e) {
-                // 37:왼쪽, 38:위, 39:오른쪽, 40:아래
-                switch(e.keyCode) {
-                    case 37: // [왼쪽] 제한 없이 이동
-                        x -= step;
-                        break;
-                    case 38: // [위쪽] 제한 없이 이동
-                        y -= step;
-                        break;
-                    case 39: // [오른쪽] 제한 없이 이동
-                        x += step;
-                        break;
-                    case 40: // [아래쪽] 제한 없이 이동
-                        y += step;
-                        break;
-                }
-
+            function updatePosition() {
+                x = Math.max(0, Math.min(x, window.innerWidth - car.offsetWidth));
+                y = Math.max(0, Math.min(y, window.innerHeight - car.offsetHeight));
                 // 변경된 좌표를 실제 DOM 요소에 적용
                 car.style.left = x + "px";
                 car.style.top = y + "px";
 
                 // 좌표 정보 출력
-                info.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
+                info.textContent = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
             }
+
+            updatePosition();
+            window.addEventListener("resize", updatePosition);
+            document.onkeydown = function(e) {
+                // 37:왼쪽, 38:위, 39:오른쪽, 40:아래
+                switch(e.keyCode) {
+                    case 37: // [왼쪽] 이동
+                        x -= step;
+                        break;
+                    case 38: // [위쪽] 이동
+                        y -= step;
+                        break;
+                    case 39: // [오른쪽] 이동
+                        x += step;
+                        break;
+                    case 40: // [아래쪽] 이동
+                        y += step;
+                        break;
+                    default: return;
+                }
+
+                e.preventDefault();
+                updatePosition();
+            };
         }
     </script>
 </head>
 <body>
-    <h3>실습 2: 키보드 자동차</h3>
+    <h3>실습 6: 키보드 자동차</h3>
     <p>방향키(←, ↑, →, ↓)를 눌러 자유롭게 운전해보세요.</p>
     <div id="car">Car</div>
     <div id="info">현재 좌표 (x, y) = (100, 100)</div>
